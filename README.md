@@ -127,4 +127,4 @@ None by default. If you set `PROPELGRID_TELEMETRY_URL`, SafeBridge sends its ver
 
 ## Development
 
-`./scripts/verify_all.sh` runs the build, race tests and every check in `evals/eval.json`. `./scripts/build_site.sh` builds propelgrid.io from `site/` into `dist-site/`.
+`./scripts/verify_all.sh` runs the build, race tests and every check in `evals/eval.json`. `./scripts/build_site.sh` builds propelgrid.io from `site/` into `dist-site/`. `contact/` is the small Cloudflare Worker behind its contact form.
