@@ -1,0 +1,7 @@
+{
+  "linkedin": { "name": "LinkedIn", "url": "", "show": true },
+  "x": { "name": "X", "url": "", "show": true },
+  "youtube": { "name": "YouTube", "url": "", "show": true },
+  "instagram": { "name": "Instagram", "url": "", "show": false },
+  "reddit": { "name": "Reddit", "url": "", "show": false }
+}

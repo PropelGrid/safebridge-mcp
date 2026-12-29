@@ -1,0 +1,35 @@
+/* About and Contact. They sit on /try/try.css, which supplies the type, the yellow header and the white sheets. */
+.two { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+h3 { font: 700 1.3rem/1.1 "Saira Semi Condensed", Barlow, sans-serif; margin: 0; }
+.act { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+.go, form button { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.5rem 1.4rem; border: 0; border-radius: 4px; background: var(--ink); color: #fff; font: 600 1.125rem Barlow, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.go:hover, form button:hover { background: var(--bad); }
+form button[aria-disabled=true] { background: var(--quiet); cursor: progress; }
+
+/* The tools on the grid, each under a bar that shows how far along it is. */
+.tools { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2.5rem; }
+.tools li { display: grid; gap: 0.35rem; align-content: start; border-top: 6px solid var(--line); padding-top: 0.75rem; }
+.tools .ready { border-color: var(--bad); }
+.tools .soon { border-color: var(--sky); }
+.tools small { font-size: 0.9375rem; font-weight: 600; color: var(--quiet); }
+
+form { display: grid; gap: 1.1rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.5rem; }
+.field { display: grid; gap: 0.3rem; align-content: start; }
+.field label { font-weight: 600; }
+.field label span, .field small { font-size: 0.9375rem; font-weight: 400; color: var(--quiet); }
+.field input:not([type=file]), .field textarea { font: inherit; color: inherit; background: #fff; border: 1px solid #7e909d; border-radius: 3px; padding: 0.5rem 0.7rem; min-height: 2.75rem; width: 100%; }
+.field textarea { min-height: 10rem; resize: vertical; display: block; }
+.field input[type=file] { font: inherit; color: inherit; max-width: 100%; min-height: 2.75rem; }
+.field small { max-width: 60ch; }
+/* A field people never see. Only a program fills it in, and the server drops what it sends. */
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#said { border-left: 5px solid var(--ink); padding-left: 0.9rem; font-weight: 600; }
+#said.bad { border-color: var(--bad); }
+#said:focus { outline: none; }
+.ways { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.ways li { display: grid; gap: 0.25rem; }
+
+@media (max-width: 52rem) {
+  .two, .tools, .pair { grid-template-columns: minmax(0, 1fr); }
+}
