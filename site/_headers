@@ -1,7 +1,12 @@
+# no-transform keeps Cloudflare from adding its analytics script to the pages.
 /*
   Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Strict-Transport-Security: max-age=31536000
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 /install.sh
   Content-Type: text/plain; charset=utf-8
+# It also turns compression off, and this file is 7 MB without it.
+/try/try.wasm
+  ! Cache-Control
