@@ -15,7 +15,6 @@
 <link rel="stylesheet" href="/page.css">
 <link rel="stylesheet" href="/foot.css">
 <script src="/foot.js" defer></script>
-<script src="/contact/contact.js" defer></script>
 </head>
 <body class="tall">
 <header class="top">
@@ -33,32 +32,17 @@
 
 <main class="two">
   <section aria-labelledby="send">
-    <h2 id="send">Send a message</h2>
-    <noscript><p>This form needs JavaScript. Turn it on, or write to <a href="mailto:hello@propelgrid.io">hello@propelgrid.io</a>.</p></noscript>
-    <form id="write">
-      <div class="pair">
-        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required maxlength="100" autocomplete="name"></div>
-        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required maxlength="200" autocomplete="email" spellcheck="false"></div>
-      </div>
-      <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" required maxlength="150"></div>
-      <div class="field"><label for="message">Message</label><textarea id="message" name="message" required maxlength="5000" rows="7"></textarea></div>
-      <div class="field">
-        <label for="attachment">Attachment <span>(optional, one file, up to 5 MB)</span></label>
-        <input id="attachment" name="attachment" type="file" aria-describedby="sent">
-        <small id="sent">This form sends your file to us. To check an API file without it leaving your browser, use <a href="/try/">the API checker</a>.</small>
-      </div>
-      <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <div class="act"><button type="submit">Send message</button></div>
-      <p id="said" role="status" tabindex="-1" hidden></p>
-    </form>
+    <h2 id="send">Email us</h2>
+    <p>Write to <a href="mailto:hello@propelgrid.io">hello@propelgrid.io</a>. Tell us what you are building or which system you want an AI to use, and attach a file if it helps.</p>
+    <div class="act"><a class="go" href="mailto:hello@propelgrid.io">Write an email</a></div>
+    <p>To check an API file without it leaving your browser, use <a href="/try/">the API checker</a>.</p>
   </section>
 
   <section aria-labelledby="ways">
     <h2 id="ways">Other ways to reach us</h2>
     <ul class="ways">
-      <li><h3>By email</h3><p>Write to <a href="mailto:hello@propelgrid.io">hello@propelgrid.io</a>.</p></li>
       <li><h3>A bug in SafeBridge</h3><p><a href="https://github.com/PropelGrid/safebridge-mcp/issues/new">Report it on GitHub</a>. Issues are public, so leave out anything confidential.</p></li>
-      <li><h3>A tool for the grid</h3><p>Tell us what it does and who uses it, here or by <a href="https://github.com/PropelGrid/safebridge-mcp/issues/new?title=A+tool+for+the+grid">suggesting it on GitHub</a>.</p></li>
+      <li><h3>A tool for the grid</h3><p>Tell us what it does and who uses it, by email or by <a href="https://github.com/PropelGrid/safebridge-mcp/issues/new?title=A+tool+for+the+grid">suggesting it on GitHub</a>.</p></li>
     </ul>
   </section>
 </main>
