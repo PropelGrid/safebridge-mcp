@@ -1,0 +1,17 @@
+{
+  "grounded": "Billing, meters and crews each have their own system, and every change has to be on record.",
+  "uses": [
+    {
+      "component": "tools",
+      "how": "Puts all three systems behind one safe set of tools."
+    },
+    {
+      "component": "messaging",
+      "how": "Sends text and voice alerts to customers and crews."
+    },
+    {
+      "component": "dashboards",
+      "how": "Shows outages, crews and calls in one place."
+    }
+  ]
+}

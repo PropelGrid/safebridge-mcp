@@ -1,0 +1,17 @@
+{
+  "grounded": "The system it needs has no modern API, only a WSDL file that nobody wants to touch.",
+  "uses": [
+    {
+      "component": "tools",
+      "how": "Reads the WSDL file and serves it to AI tools that speak the newest version of MCP."
+    },
+    {
+      "component": "dashboards",
+      "how": "Gives an old system a clear, current view without replacing it."
+    },
+    {
+      "component": "hosting",
+      "how": "Runs close to the old system, inside your own network."
+    }
+  ]
+}

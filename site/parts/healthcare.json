@@ -1,0 +1,17 @@
+{
+  "grounded": "Its data sits behind old SOAP services, and nobody lets an AI change a claim without a way back.",
+  "uses": [
+    {
+      "component": "tools",
+      "how": "Turns the claims system a payer already has into tools an AI can call."
+    },
+    {
+      "component": "dashboards",
+      "how": "Builds on those tools to show claims, delays and odd cases as they happen."
+    },
+    {
+      "component": "oauth",
+      "how": "Lets a payer's own staff sign in to a startup's app, with only the access they need."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "components": {
+    "tools": { "name": "Safe MCP tools", "state": "Ready" },
+    "dashboards": { "name": "Smart dashboards", "state": "Planned" },
+    "traction": { "name": "Traction", "state": "In the works" },
+    "gtm": { "name": "Go to market", "state": "In the works" },
+    "oauth": { "name": "OAuth 2.1 adapter", "state": "Planned" },
+    "messaging": { "name": "Messaging", "state": "Open to partners" },
+    "hosting": { "name": "Private hosting", "state": "Open to partners" },
+    "maps": { "name": "Maps and routing", "state": "Open to partners" }
+  },
+  "industries": {
+    "healthcare": { "name": "Healthcare", "app": "Claims assistant" },
+    "legacy": { "name": "Legacy systems", "app": "Back-office copilot" },
+    "finance": { "name": "Finance", "app": "Dispute resolver" },
+    "utilities": { "name": "Utilities", "app": "Outage helper" },
+    "transport": { "name": "Transport", "app": "Dispatch planner" },
+    "cloud": { "name": "Cloud native", "app": "Support copilot" }
+  }
+}

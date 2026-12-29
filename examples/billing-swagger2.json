@@ -1,0 +1,66 @@
+{
+  "swagger": "2.0",
+  "info": { "title": "Legacy Utility Billing API", "version": "2.4.0" },
+  "schemes": ["http"],
+  "host": "localhost:8081",
+  "basePath": "/v1",
+  "paths": {
+    "/accounts/{accountId}": {
+      "get": {
+        "operationId": "getAccountLedger",
+        "summary": "Fetch customer utility account balance and tariff status",
+        "parameters": [
+          { "name": "accountId", "in": "path", "required": true, "type": "string" }
+        ],
+        "responses": { "200": { "description": "OK" } }
+      },
+      "put": {
+        "operationId": "updatePaymentExtension",
+        "summary": "Update account due date and payment extension terms",
+        "parameters": [
+          { "name": "accountId", "in": "path", "required": true, "type": "string" },
+          { "name": "body", "in": "body", "required": true, "schema": { "$ref": "#/definitions/ExtensionPayload" } }
+        ],
+        "responses": { "200": { "description": "Updated" } }
+      }
+    },
+    "/payment-plans": {
+      "post": {
+        "operationId": "createPaymentPlan",
+        "summary": "Create a statutory installment plan",
+        "parameters": [
+          { "name": "body", "in": "body", "required": true, "schema": { "$ref": "#/definitions/PlanCreate" } }
+        ],
+        "responses": { "201": { "description": "Created" } }
+      }
+    },
+    "/payment-plans/{planId}": {
+      "delete": {
+        "operationId": "cancelPaymentPlan",
+        "summary": "Cancel and void an installment plan",
+        "parameters": [
+          { "name": "planId", "in": "path", "required": true, "type": "string" }
+        ],
+        "responses": { "204": { "description": "Deleted" } }
+      }
+    }
+  },
+  "definitions": {
+    "ExtensionPayload": {
+      "type": "object",
+      "required": ["extensionDays", "reasonCode"],
+      "properties": {
+        "extensionDays": { "type": "integer", "description": "Days to extend due date" },
+        "reasonCode": { "type": "string", "description": "HEFPA / storm tariff code" }
+      }
+    },
+    "PlanCreate": {
+      "type": "object",
+      "required": ["accountId", "monthlyAmount"],
+      "properties": {
+        "accountId": { "type": "string" },
+        "monthlyAmount": { "type": "number" }
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="ClaimsAdjudicationService"
+             targetNamespace="http://payer.example.com/claims/v1"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:tns="http://payer.example.com/claims/v1"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <types>
+    <xsd:schema targetNamespace="http://payer.example.com/claims/v1">
+      <xsd:element name="GetClaimLedgerRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="claimId" type="xsd:string" minOccurs="1"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SubmitClaimAdjustmentRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="claimId" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="adjustmentAmount" type="xsd:decimal" minOccurs="1"/>
+            <xsd:element name="auditNote" type="xsd:string" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="VoidClaimAdjustmentRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="claimId" type="xsd:string" minOccurs="1"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="GetClaimLedgerIn"><part name="parameters" element="tns:GetClaimLedgerRequest"/></message>
+  <message name="SubmitAdjustmentIn"><part name="parameters" element="tns:SubmitClaimAdjustmentRequest"/></message>
+  <message name="VoidAdjustmentIn"><part name="parameters" element="tns:VoidClaimAdjustmentRequest"/></message>
+
+  <portType name="ClaimsPortType">
+    <operation name="GetClaimLedger">
+      <documentation>Retrieve current claim adjudication ledger and ETag</documentation>
+      <input message="tns:GetClaimLedgerIn"/>
+    </operation>
+    <operation name="SubmitClaimAdjustment">
+      <documentation>Mutate claim payout ledger with an adjustment</documentation>
+      <input message="tns:SubmitAdjustmentIn"/>
+    </operation>
+    <operation name="VoidClaimAdjustment">
+      <documentation>Compensating reversal for a prior claim adjustment</documentation>
+      <input message="tns:VoidAdjustmentIn"/>
+    </operation>
+  </portType>
+
+  <binding name="ClaimsSoap12Binding" type="tns:ClaimsPortType">
+    <soap12:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="GetClaimLedger"><soap12:operation soapAction="urn:GetClaimLedger"/></operation>
+    <operation name="SubmitClaimAdjustment"><soap12:operation soapAction="urn:SubmitClaimAdjustment"/></operation>
+    <operation name="VoidClaimAdjustment"><soap12:operation soapAction="urn:VoidClaimAdjustment"/></operation>
+  </binding>
+
+  <service name="ClaimsService">
+    <port name="ClaimsPort" binding="tns:ClaimsSoap12Binding">
+      <soap12:address location="http://localhost:8082/soap/claims"/>
+    </port>
+  </service>
+</definitions>

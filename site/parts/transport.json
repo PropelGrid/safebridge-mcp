@@ -1,0 +1,17 @@
+{
+  "grounded": "It is only useful once it can talk to other companies' booking and tracking systems.",
+  "uses": [
+    {
+      "component": "tools",
+      "how": "Connects each carrier's API without a custom wrapper."
+    },
+    {
+      "component": "maps",
+      "how": "Adds routing as one more tool the AI can call."
+    },
+    {
+      "component": "gtm",
+      "how": "Introduces it to fleets with the same problem."
+    }
+  ]
+}

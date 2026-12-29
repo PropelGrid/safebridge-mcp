@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your API before an AI uses it | SafeBridge</title>
+<meta name="description" content="Open a Swagger, OpenAPI or WSDL file and see which operations only read and which can change data. It runs in your browser and nothing is uploaded.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Check your API before an AI uses it | SafeBridge">
+<meta property="og:description" content="Open a Swagger, OpenAPI or WSDL file and see which operations only read and which can change data. It runs in your browser and nothing is uploaded.">
+<meta property="og:url" content="https://propelgrid.io/try/">
+<meta property="og:image" content="https://propelgrid.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/try/try.css">
+<script src="/try/try.js" defer></script>
+</head>
+<body>
+<header class="top" id="drop">
+  <nav aria-label="Site">
+    <a class="mark" href="/"><svg viewBox="-64 -64 128 128" aria-hidden="true"><circle r="59.5" fill="#fff" stroke="#e2231a" stroke-width="9"/><g><g fill="#15162b"><path d="M-7-8C-10-26-6-42 6-51 20-49 32-42 38-33 22-34 12-24 8-7z" transform="rotate(0.0)"/><path d="M-7-8C-10-26-6-42 6-51 20-49 32-42 38-33 22-34 12-24 8-7z" transform="rotate(51.4)"/><path d="M-7-8C-10-26-6-42 6-51 20-49 32-42 38-33 22-34 12-24 8-7z" transform="rotate(102.9)"/><path d="M-7-8C-10-26-6-42 6-51 20-49 32-42 38-33 22-34 12-24 8-7z" transform="rotate(154.3)"/><path d="M-7-8C-10-26-6-42 6-51 20-49 32-42 38-33 22-34 12-24 8-7z" transform="rotate(205.7)"/><path d="M-7-8C-10-26-6-42 6-51 20-49 32-42 38-33 22-34 12-24 8-7z" transform="rotate(257.1)"/><path d="M-7-8C-10-26-6-42 6-51 20-49 32-42 38-33 22-34 12-24 8-7z" transform="rotate(308.6)"/></g><circle r="13" fill="#e2231a" stroke="#fff" stroke-width="4"/></g></svg>PropelGrid</a>
+    <a href="https://github.com/PropelGrid/safebridge-mcp">SafeBridge on GitHub</a>
+  </nav>
+  <div class="open">
+    <div>
+      <h1>See what an AI agent could change through your API</h1>
+      <p>Open the file that describes your API. SafeBridge separates the operations that only read from the ones that can change data, and drafts a way back where it finds one.</p>
+    </div>
+    <div class="slot">
+      <label class="pick"><input type="file" id="file" class="vh" accept=".json,.yaml,.yml,.wsdl,.xml,.txt"><span>Choose a file</span></label>
+      <p>Or drop it anywhere on this page. Swagger 2.0, OpenAPI 3 and WSDL 1.1 work.</p>
+      <p>No file handy? Try <button type="button" data-sample="billing-swagger2.json">a billing API</button> or <button type="button" data-sample="claims.wsdl">a SOAP claims service</button>.</p>
+    </div>
+    <p id="status" role="status">Loading the checker, about 2 MB.</p>
+  </div>
+  <noscript><p class="open">This page reads your file with JavaScript, in your browser. Turn JavaScript on, or run SafeBridge from the command line.</p></noscript>
+</header>
+
+<main>
+  <section id="problem" class="problem" hidden tabindex="-1" aria-labelledby="wrong">
+    <h2 id="wrong">This file could not be read</h2>
+    <pre></pre>
+    <p>If you think it should work, <a data-report href="https://github.com/PropelGrid/safebridge-mcp/issues/new">report it on GitHub</a>. Issues are public, so describe the problem and leave your file out.</p>
+  </section>
+
+  <section id="result" hidden tabindex="-1" aria-labelledby="name">
+    <header>
+      <h2 id="name"></h2>
+      <p id="sum"></p>
+    </header>
+    <div id="split" role="group" aria-label="Show operations"></div>
+    <p class="caution">SafeBridge guesses from methods and names. Check what it says before you rely on it.</p>
+    <label class="find"><span>Find an operation</span><input type="search" id="find" autocomplete="off" spellcheck="false"></label>
+    <ul id="tools"></ul>
+    <p id="none" role="status" hidden></p>
+    <details id="left" hidden><summary></summary><ul></ul></details>
+    <details id="keys" hidden><summary>Credentials this API asks for</summary><ul></ul></details>
+    <p>Did it get something wrong? <a data-report href="https://github.com/PropelGrid/safebridge-mcp/issues/new">Tell us on GitHub</a>. Issues are public, so leave out anything confidential.</p>
+  </section>
+
+  <section class="run">
+    <h2>Give an AI the safe half</h2>
+    <p>SafeBridge is a free, open-source program. It serves the operations that only read to AI tools that support MCP 2026-07-28, from your own machine. Operations that can change data stay off.</p>
+    <div class="cmd"><pre id="c1">curl -fsSL https://propelgrid.io/install.sh | sh</pre><button type="button" data-copy="c1" aria-label="Copy the install command">Copy</button></div>
+    <div class="cmd"><pre id="c2">safebridge compile -i <span id="cname">your-api.json</span> -o out
+safebridge serve --catalog out/catalog.json</pre><button type="button" data-copy="c2" aria-label="Copy the serve commands">Copy</button></div>
+    <p>The installer is for Linux and macOS. For Windows, get the zip from <a href="https://github.com/PropelGrid/safebridge-mcp/releases">the releases page</a>.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "grounded": "One wrong write moves real money, so the pilot never gets past read-only.",
+  "uses": [
+    {
+      "component": "tools",
+      "how": "Separates what only reads from what moves money, and previews each change."
+    },
+    {
+      "component": "oauth",
+      "how": "Uses the bank's own sign-in, so every action belongs to a known person."
+    },
+    {
+      "component": "traction",
+      "how": "Shows which disputes it closes and which it hands back."
+    }
+  ]
+}

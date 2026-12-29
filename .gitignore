@@ -1,0 +1,6 @@
+bin/
+/dist*/
+/safebridge
+/safebridge.exe
+/safebridge.yaml
+/safebridge-writes.jsonl

@@ -1,0 +1,38 @@
+version: 2
+project_name: safebridge
+
+before:
+  hooks:
+    - go mod verify
+
+builds:
+  - id: safebridge
+    main: ./cmd/safebridge
+    binary: safebridge
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+      - -X github.com/propelgrid/safebridge-mcp/internal/license.PublicKey={{ envOrDefault "SAFEBRIDGE_LICENSE_PUBLIC_KEY" "" }}
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    # No version in the name, so site/install.sh can fetch the newest from one fixed address.
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+
+# A tag such as v0.2.0-rc1 must not become the version the installer fetches.
+release:
+  prerelease: auto
+
+checksum:
+  name_template: "checksums.txt"

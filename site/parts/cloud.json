@@ -1,0 +1,17 @@
+{
+  "grounded": "It took a weekend to build. So did many others like it, and nobody has found this one yet.",
+  "uses": [
+    {
+      "component": "traction",
+      "how": "Shows who tries it, who stays and what they ask for next."
+    },
+    {
+      "component": "gtm",
+      "how": "Drafts the posts and launches, and you approve them."
+    },
+    {
+      "component": "oauth",
+      "how": "Lets large companies connect with the sign-in they already use."
+    }
+  ]
+}

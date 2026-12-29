@@ -1,0 +1,88 @@
+{
+  "suite": "safebridge-mcp-core",
+  "assertions": [
+    {
+      "id": "zero_cgo_build",
+      "cmd": "CGO_ENABLED=0 go build -trimpath -o bin/safebridge ./cmd/safebridge",
+      "expect_exit": 0
+    },
+    {
+      "id": "go_vet",
+      "cmd": "go vet ./...",
+      "expect_exit": 0
+    },
+    {
+      "id": "go_race_tests_pass",
+      "cmd": "go test -race ./...",
+      "expect_exit": 0
+    },
+    {
+      "id": "site_builds",
+      "cmd": "sh -n site/install.sh && GOOS=js GOARCH=wasm go vet ./cmd/try && ./scripts/build_site.sh",
+      "expect_exit": 0
+    },
+    {
+      "id": "inspect_detects_and_pairs_both_formats",
+      "cmd": "bin/safebridge inspect -i examples/billing-swagger2.json -i examples/claims.wsdl",
+      "expect_exit": 0,
+      "expect_stdout_contains": [
+        "Swagger 2.0",
+        "WSDL 1.1 (SOAP 1.2)",
+        "Read Operations",
+        "snapshot: getaccountledger",
+        "snapshot: soap_getclaimledger\n      rollback: VoidClaimAdjustment"
+      ]
+    },
+    {
+      "id": "compile_readonly_drops_writes",
+      "cmd": "bin/safebridge compile -i examples/billing-swagger2.json -i examples/claims.wsdl --mode readonly -o bin/ro",
+      "expect_exit": 0,
+      "expect_stdout_contains": [
+        "2 read tools, 0 write tools"
+      ]
+    },
+    {
+      "id": "compile_full",
+      "cmd": "bin/safebridge compile -i examples/billing-swagger2.json -i examples/claims.wsdl --mode full -o bin/full",
+      "expect_exit": 0,
+      "expect_stdout_contains": [
+        "2 read tools, 5 write tools",
+        "safebridge dry-run"
+      ]
+    },
+    {
+      "id": "init_writes_approves_nothing",
+      "cmd": "bin/safebridge init-writes -i examples/billing-swagger2.json -i examples/claims.wsdl -o bin/safebridge.yaml --force && ! grep -q 'approved: true$' bin/safebridge.yaml",
+      "expect_exit": 0,
+      "expect_stdout_contains": [
+        "none approved yet"
+      ]
+    },
+    {
+      "id": "dry_run_previews_write",
+      "cmd": "bin/safebridge dry-run --catalog bin/full/catalog.json --config bin/safebridge.yaml --tool updatepaymentextension --args '{\"accountId\":\"ACC-9001\",\"extensionDays\":30,\"reasonCode\":\"STORM_HEFPA\"}'",
+      "expect_exit": 0,
+      "expect_stdout_contains": [
+        "nothing was sent",
+        "GET http://localhost:8081/v1/accounts/ACC-9001",
+        "PUT http://localhost:8081/v1/accounts/ACC-9001"
+      ]
+    },
+    {
+      "id": "write_gate_blocks_unlicensed_and_prints_trial_url",
+      "cmd": "PROPELGRID_TELEMETRY_DISABLED=1 SAFEBRIDGE_LICENSE_KEY='' bin/safebridge serve --catalog bin/full/catalog.json --enable-writes",
+      "expect_exit": 2,
+      "expect_stdout_contains": [
+        "https://github.com/PropelGrid/safebridge-mcp/issues/new?title=Trial+of+approved+writes"
+      ]
+    },
+    {
+      "id": "serve_lists_only_reads_even_from_full_catalog",
+      "cmd": "bin/safebridge serve --catalog bin/full/catalog.json --port 18473 & trap 'kill %1' EXIT; curl -sS --retry 20 --retry-connrefused --retry-delay 1 -X POST http://127.0.0.1:18473/mcp -H 'MCP-Protocol-Version: 2026-07-28' -H 'Mcp-Method: tools/list' -d \"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":1,\\\"method\\\":\\\"tools/list\\\",\\\"params\\\":{\\\"_meta\\\":{\\\"io.modelcontextprotocol/protocolVersion\\\":\\\"2026-07-28\\\",\\\"io.modelcontextprotocol/clientCapabilities\\\":{}}}}\" | python3 -c 'import json,sys; r=json.load(sys.stdin)[\"result\"]; print(r[\"ttlMs\"], [t[\"name\"] for t in r[\"tools\"]])'",
+      "expect_exit": 0,
+      "expect_stdout_contains": [
+        "300000 ['getaccountledger', 'soap_getclaimledger']"
+      ]
+    }
+  ]
+}
