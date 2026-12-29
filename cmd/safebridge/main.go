@@ -5,11 +5,20 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"runtime/debug"
+	"strings"
 
 	"github.com/spf13/cobra"
 )
 
 var version = "dev" // set by GoReleaser
+
+func init() {
+	// `go install ...@v1.2.3` does not go through GoReleaser, but Go records the version itself.
+	if b, ok := debug.ReadBuildInfo(); ok && version == "dev" && b.Main.Version != "" && b.Main.Version != "(devel)" {
+		version = strings.TrimPrefix(b.Main.Version, "v")
+	}
+}
 
 // errWriteGate exits with code 2 so scripts can tell "needs a licence" from a failure.
 var errWriteGate = errors.New("write tools need a SafeBridge Enterprise licence")

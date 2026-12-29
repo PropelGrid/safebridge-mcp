@@ -32,6 +32,8 @@ jobs:
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Two tags can point at one commit, so name the one that was pushed.
+          GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
           SAFEBRIDGE_LICENSE_PUBLIC_KEY: ${{ vars.SAFEBRIDGE_LICENSE_PUBLIC_KEY }}
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
