@@ -80,8 +80,6 @@ nav b { display: inline-flex; align-items: center; gap: 0.6rem; font: 700 1.5rem
 .peers { background: var(--sky); padding-block: clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: 7fr 5fr; gap: 2rem 4rem; align-items: center; }
 .peers svg { width: 100%; height: auto; }
 .peers p { font-size: 1.125rem; }
-footer { background: var(--ink); color: #fff; padding-block: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
-footer b { margin-right: auto; font-weight: 600; } footer :focus-visible { outline-color: #fff; }
 
 @media (max-width: 1000px) {
   .top { min-height: 0; }
@@ -92,8 +90,6 @@ footer b { margin-right: auto; font-weight: 600; } footer :focus-visible { outli
 }
 nav b svg { width: 2.4rem; height: 2.4rem; flex: none; }
 @media (prefers-reduced-motion: no-preference) { nav b g { transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); } nav b:hover g { transform: rotate(360deg); } }
-footer b { display: inline-flex; align-items: center; gap: 0.6rem; }
-footer b svg { width: 1.8rem; height: 1.8rem; }
 .paused .turn { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { #pause { display: none; } }
 @media (max-width: 1000px) { #pause { position: static; } }
